@@ -114,4 +114,4 @@ Two environment preconditions, both deliberate and both recorded in NFR-001:
   `poetry install`. The semantic tests **fail** rather than skip when it is
   absent, because a skipped row is not coverage.
 
-CI requires the `GCP_SERVICE_ACCOUNT_KEY` secret plus `GCP_REGION`, `GCP_PROJECT_NAME`, and `GCP_PYPI` variables for Artifact Registry publishing.
+CI requires the `GCP_PYPI_KEY` secret plus `GCP_REGION`, `GCP_PROJECT_NAME`, and `GCP_PYPI` variables for Artifact Registry publishing.

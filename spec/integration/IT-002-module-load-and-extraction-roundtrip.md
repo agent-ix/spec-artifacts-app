@@ -22,55 +22,53 @@ skeleton, and extracts a semantic record from it. This exercises
 ## Target Integration
 
 The system under test is the Quire engine consuming this Module. The integration
-exercised is `quire.Registry.load_from` against the Module's parent directory,
-followed by `validate_document` and `extract_semantic` over each shipped
-skeleton, so that the Module's `body_extraction` asserts and its `semantic` block
+exercised is the Quire CLI loading the Module beside `spec-artifacts-iso`:
+`quire validate` and `quire extract --semantic` over each shipped skeleton, so that the Module's `body_extraction` asserts and its `semantic` block
 drive load, validation, and extraction from one declaration.
 
 ## Preconditions
 
-A quire wheel exposing `extract_semantic` is installed in the test environment
-(a dev dependency resolved from `internal-pypi` by `poetry install`), and this
-Module's `spec_artifacts_app/` source tree — manifest, schemas, skeletons,
-mappings — is present. When the wheel is absent the rows **fail**; they never
+The Quire CLI pinned in `tools/package.json` is installed (`make modules`),
+and this Module's `spec_artifacts_app/` source tree — manifest, schemas, skeletons,
+mappings — is present. When the CLI is absent the rows **fail**; they never
 skip, because a skipped row is not coverage.
 
 ## Inputs
 
 The Module source tree; each shipped skeleton under
-`spec_artifacts_app/skeletons/`; the negative fixtures under
-`tests/fixtures/negative/`; and the legacy-manifest fixture
-carrying neither the `semantic` block nor any `data_schema`.
+`spec_artifacts_app/skeletons/`; the negative cases under
+`tests/fixtures/invalid/` and in `tests/records.rs`; and the legacy form of the
+manifest, carrying neither the `semantic` block nor any `data_schema`, which the
+suite builds from the shipped manifest.
 
 ## Test Procedure
 
 Each step performs one discrete action and has its own success criterion.
 
-1. Load the Module via `quire.Registry.load_from` over the Module's parent
-   directory.
+1. Load the Module with `quire validate --module` beside `spec-artifacts-iso`.
    - IT-002-SC-01: the Module loads with every artifact type the manifest
      declares registered.
-2. Run `validate_document` over each shipped skeleton for its artifact type.
-   - IT-002-SC-02: `is_valid == true` with no errors for every skeleton.
-3. Run `extract_semantic` over each shipped skeleton and inspect the returned
+2. Run `quire validate` over each shipped skeleton.
+   - IT-002-SC-02: it exits zero with no error for every skeleton.
+3. Run `quire extract --semantic` over each shipped skeleton and inspect the returned
    record.
    - IT-002-SC-03: a record is returned for every skeleton, and the Module's
      reference-form `data_schema` is reported verbatim rather than resolved into
      a stored snapshot (filament-core-service#23).
-4. Load the legacy-manifest fixture, which carries neither the `semantic` block
-   nor any `data_schema`.
-   - IT-002-SC-04: the same artifact types are registered, so adding the block
+4. Load the legacy form of the manifest, which carries neither the `semantic`
+   block nor any `data_schema`.
+   - IT-002-SC-04: every skeleton still validates, so adding the block
      breaks no consumer that ignores it.
-6. Run `validate_document` and the FR-004 reference mapping over each negative
-   fixture.
-   - IT-002-SC-06: each fixture is refused by the check its `expect` frontmatter
-     names, and no fixture is accepted.
+6. Run `quire validate --okf --strict` and `quire extract --semantic` over each
+   negative case.
+   - IT-002-SC-06: each case is refused by the check it names, and no case is
+     accepted.
 
 ## Expected Results
 
 The Module loads with every declared artifact type; every skeleton validates and
-extracts; the legacy-manifest fixture registers the same artifact types; every
-negative fixture is refused by the check it names.
+extracts; the legacy form of the manifest validates every skeleton; every
+negative case is refused by the check it names.
 
 ## Metadata
 
@@ -84,7 +82,7 @@ negative fixture is refused by the check it names.
 | ID | Criteria |
 |----|----------|
 | IT-002-AC-1 | Steps 1-4 pass with the `semantic` block and the `data_schema` references present |
-| IT-002-AC-3 | Step 6 refuses every negative fixture by the check its `expect` frontmatter names |
+| IT-002-AC-3 | Step 6 refuses every negative case by the check it names |
 
 ## Dependencies
 

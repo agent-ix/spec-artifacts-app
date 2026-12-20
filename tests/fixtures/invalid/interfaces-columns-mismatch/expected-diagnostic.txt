@@ -1,0 +1,2 @@
+'interfaces_table': table columns
+do not match asserted columns

@@ -1,0 +1,2 @@
+duplicate heading 'EveryCapabilityNamesAnActor' at level 3
+[duplicate-heading]

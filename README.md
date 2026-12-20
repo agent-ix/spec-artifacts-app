@@ -85,33 +85,50 @@ quire extract <DOC> --module ./spec_artifacts_app --archetype ApplicationSpec
 
 See https://github.com/agent-ix/quire-cli#usage-instructions.
 
+## Contract assets
+
+- `typespec/main.tsp` is the only definition of the record types. It builds on
+  `@agent-ix/semantic-core` and never redeclares its grammar items.
+- `spec_artifacts_app/schemas/<Model>.json` is what the official
+  `@typespec/json-schema` emitter writes from it (`make schemas`). Never edit
+  those by hand; `make schemas-check` fails when they drift from the source.
+  `schemas/applicationspec-frontmatter.schema.json` is the hand-written
+  frontmatter contract and is not emitted.
+- `spec_artifacts_app/manifest.yaml` and `spec_artifacts_app/mappings.yaml` are
+  written by hand. Keep the column lists, locator names and id patterns in
+  `mappings.yaml` equal to the manifest's locators when either changes: no
+  Quire command reads `mappings.yaml`, so no test checks it.
+- `spec_artifacts_app/skeletons/` holds `application-spec.md` and its
+  `application-spec.sysml.md` alternate Properties form.
+
 ## Development
 
-- **Library:** `spec_artifacts_app` (flat layout, Python 3.13+, [Poetry](https://python-poetry.org/))
-- **Build/CI:** GitHub Actions; dynamic Git-tag-based versioning; publishes wheel + sdist to Google Artifact Registry via `twine upload -r internal-pypi`.
+The tooling is the official TypeSpec compiler for the types and Rust for the
+tests. There is no Python.
 
 ```bash
-make install          # poetry install: deps in the Poetry venv, including quire
-make semantic-install # npm ci for the pinned TypeSpec toolchain
-make schemas          # emit the JSON Schemas and refresh the derived files
-make schemas-check    # fail when the committed schemas drift
-make test             # run pytest
-make lint             # ruff + black check
-make format           # ruff + black format
-make build            # build wheel + sdist under dist/
-make local-publish    # build and publish to local PyPI (pypi.ix)
-make update-lock      # update poetry.lock
+make install        # npm ci: TypeSpec compiler, JSON Schema emitter, semantic-core
+make schemas        # emit spec_artifacts_app/schemas/ from typespec/main.tsp
+make modules        # npm ci in tools/: the pinned Quire CLI and spec-artifacts-iso
+make test           # cargo test: strict Quire validation of tests/fixtures
+make lint           # schemas-check, cargo fmt --check, clippy
+make pack           # npm pack --dry-run
 ```
 
-Two environment preconditions, both deliberate and both recorded in NFR-001:
+`cargo test` runs four suites. `corpus` validates the application spec in
+`tests/fixtures/valid/` (the shipped skeleton, one member
+`example-org/example-kb`) with `quire validate --okf --strict` and expects no
+findings; each case in `invalid/<case>/` replaces that document and must raise
+every diagnostic its `expected-diagnostic.txt` names. `skeletons` checks that
+each skeleton, and this repository's own `spec/spec.md`, validates, and that
+the `sysml` alternate validates in place of the table form. `records` checks
+what `quire extract --semantic` reads (the Properties fields in both forms and
+the `ocl` clauses) and the clause and Properties defects that fail extraction.
+`manifest` checks that the manifest without its `semantic` block still
+validates every skeleton, that a forbidden `semantic` block is refused at load,
+and that the `spec-artifacts-iso` import is used. The Quire CLI and
+`spec-artifacts-iso` are pinned in `tools/package.json`. The Cargo package is
+test-only: it is never published and is not in the npm package.
 
-- `@agent-ix/semantic-core` resolves only from the registry your npm
-  configuration routes the `@agent-ix` scope to. The repository carries no
-  `.npmrc`, so the routing is your machine's; `agent-ix/filament-core-data#11`
-  tracks the public publish.
-- The Quire wheel exposing `extract_semantic` is a `pyproject.toml` dev
-  dependency pinned to the `internal-pypi` source, provisioned by
-  `poetry install`. The semantic tests **fail** rather than skip when it is
-  absent, because a skipped row is not coverage.
-
-CI requires the `GCP_PYPI_KEY` secret plus `GCP_REGION`, `GCP_PROJECT_NAME`, and `GCP_PYPI` variables for Artifact Registry publishing.
+CI (`.github/workflows/ci.yml`) runs the same targets and is dispatched
+manually.

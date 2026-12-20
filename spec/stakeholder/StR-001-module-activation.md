@@ -28,7 +28,7 @@ trustworthy view of what the application declares.
 | ID | Criteria | Validation |
 |----|----------|------------|
 | StR-001-VC-1 | Activating this Module against filament-core registers the contents it declares. | Demonstration |
-| StR-001-VC-2 | An author starting from a skeleton this Module ships produces an artifact that `validate_document` accepts for its artifact type. | Test (TC-028) |
+| StR-001-VC-2 | An author starting from a skeleton this Module ships produces an artifact that `quire validate` accepts for its artifact type. | Test (TC-028) |
 | StR-001-VC-3 | A consumer reads an application composite as a typed record, bound to the exact schema bytes the Module ships, without re-parsing the document's prose. | Test (TC-034) |
 
 VC-1 is judged by demonstrating activation against a running filament-core

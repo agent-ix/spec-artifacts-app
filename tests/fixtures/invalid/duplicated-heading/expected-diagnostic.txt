@@ -1,0 +1,2 @@
+duplicate heading 'Capabilities' at level 2
+[duplicate-heading]

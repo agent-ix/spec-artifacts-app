@@ -1,0 +1,2 @@
+'rendering_requirements_table': table columns
+do not match asserted columns

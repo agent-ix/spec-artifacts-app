@@ -1,0 +1,1 @@
+[ApplicationSpec] required 'purpose' (section_body(Purpose)) is missing

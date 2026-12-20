@@ -34,8 +34,8 @@ is not a field of any model.
 - `typespec/main.tsp`: the TypeSpec source, namespace `AgentIx.SpecArtifactsApp`,
   `@jsonSchema` base
   `https://schemas.agent-ix.org/agent-ix/spec-artifacts-app/`.
-- `@agent-ix/semantic-core`, resolved from the registry the developer's npm
-  configuration routes the `@agent-ix` scope to (today GitHub Packages), for `ClauseRef`, `SourceLocus`, and `SemanticId`.
+- `@agent-ix/semantic-core` 0.4.5, resolved from public npm
+  (`registry.npmjs.org`), for `ClauseRef`, `SourceLocus`, and `SemanticId`.
 - `@typespec/compiler` and `@typespec/json-schema` as
   devDependencies of the repository, with a committed `package-lock.json`.
 - The frontmatter schemas already shipped at
@@ -63,13 +63,13 @@ is not a field of any model.
   difference), each run after `npm ci`. The hand-authored
   `*-frontmatter.schema.json` files in the same directory are not projections and
   are outside both targets.
-- The shipped payload — identical in the wheel, the sdist and the npm tarball —
+- The shipped payload — the npm tarball, the module's only distribution —
   SHALL carry `manifest.yaml`, `mappings.yaml`, `mappings.schema.json`,
   `schemas/` and `skeletons/`. The npm package root **is** the module root, so
-  `scripts/stage-npm.mjs` copies the payload up from the Python package at
+  `scripts/stage-npm.mjs` copies the payload up from `spec_artifacts_app/` at
   `prepack` and removes the copies at `postpack`; the TypeSpec toolchain
   (`typespec/`, `node_modules/`, the lockfile) is a build input and SHALL NOT
-  ship in any of the three.
+  ship in it.
 - The export-name to model map, fixed by this requirement and restated in
   [FR-003](./FR-003-semantic-manifest-contract.md): `ApplicationSpec` →
   `ApplicationSpec.json`. `master-requirements` is owned by
@@ -93,8 +93,7 @@ Projection:
   semantic-core models; those ship in the semantic-core bundle quoin and quire
   vendor, never here.
 - The generator SHALL declare every property of every object schema inline (no
-  `allOf`, `extends`, or spread), so that the Python `jsonschema` library and the
-  Rust `jsonschema` crate agree on every record.
+  `allOf`, `extends`, or spread), so that every JSON Schema 2020-12 validator agrees on every record.
 - The generator SHALL seal every object schema
   (`unevaluatedProperties: { not: {} }`), so that a property no model declares is
   refused rather than ignored.
@@ -227,9 +226,9 @@ Free text and scope:
 | FR-002-AC-4 | Every property of every emitted object schema is constrained by `pattern`, `minLength`, `minimum`, `enum`, `const`, or `format` (after following `$ref`), or is an object or array of such, or is `boolean`/`null`; and the set of properties whose description begins `free text:` is exactly the nine the Behavior section names — a tenth fails the check. | Test (TC-002) |
 | FR-002-AC-5 | `make schemas-check` exits 0 on the committed tree, and exits non-zero naming the file after any one emitted schema is edited by a single byte; `make schemas` run twice on one tree produces byte-identical output. | Test (TC-008, TC-030) |
 | FR-002-AC-6 | No emitted schema property is named `deployed`, `running`, `health`, `uptime`, `instanceCount`, or `lastDeployedAt`, and the `ApplicationSpec.json` description carries the sentence `runtime state (deployment, health, uptime) is not modelled`. | Analysis (TC-005) |
-| FR-002-AC-8 | Every emitted object schema declares its properties inline (no `allOf`/`oneOf`/`anyOf`/`$ref` at the object's top level except a nullable scalar's `anyOf`) and is sealed with `unevaluatedProperties: { not: {} }`; the Python `jsonschema` validator accepts every record built from a shipped skeleton and rejects a record carrying a property no model declares. No negative fixture reaches the schema — every one is refused by the archetype or by the mapping first — so the sealing case is exercised by mutating a good record rather than by a fixture that does not exist. | Test (TC-009) |
+| FR-002-AC-8 | Every emitted object schema declares its properties inline (no `allOf`/`oneOf`/`anyOf`/`$ref` at the object's top level except a nullable scalar's `anyOf`) and is sealed with `unevaluatedProperties: { not: {} }`; the sealing is checked by inspection of the emitted files since 2026-12-20, when the Python `jsonschema` validation of skeleton records (built by the removed reference mapping) was removed with the module's Python tooling. | Test (TC-009) |
 | FR-002-AC-10 | No emitted object schema declares a property whose name and meaning duplicate a property of an imported type, and no `$ref` in the bundle names a base other than this module's, semantic-core, or an imported package's — the data form of an imported-type reference is `ImportedTypeRef`, and the one `$ref` into an imported package sits in `RequirementRef.$defs`, off every validated path so that `RequirementRef.source` still requires `module` and `type`, and names only types `semantic.import_types` lists. | Test (TC-010) |
-| FR-002-AC-12 | A built wheel, a built sdist and the staged npm payload carry the same entry set — `manifest.yaml`, `mappings.yaml`, `mappings.schema.json`, every file under `schemas/` and every file under `skeletons/` — none of them carries a TypeSpec toolchain file, and `stage-npm.mjs --clean` leaves no staged copy at the repository root. | Test (TC-044) |
+| FR-002-AC-12 | The staged npm payload carries `manifest.yaml`, `mappings.yaml`, `mappings.schema.json`, every file under `schemas/` and every file under `skeletons/`, no TypeSpec toolchain file, and `stage-npm.mjs --clean` leaves no staged copy at the repository root (`npm pack --dry-run`). The wheel and sdist halves were retired on 2026-12-20 with the module's Python tooling. | Inspection |
 | FR-002-AC-11 | The repository carries no `.npmrc`, `package-lock.json` is committed, and no dependency uses a `file:` or `link:` specifier. | Analysis (TC-004) |
 
 ## Dependencies

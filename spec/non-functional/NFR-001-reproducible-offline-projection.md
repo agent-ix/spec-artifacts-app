@@ -23,22 +23,18 @@ toolchain and npm-configuration preconditions of Scope, and SHALL resolve every
 ## Scope
 
 - Applies to: `make schemas`, `make schemas-check`, and every `$ref` resolution the test suite performs.
-- Operational context: a clean clone with `npm ci` and `poetry install`, which
-  provisions the quire wheel as a dev dependency; the only network access is
-  the package install itself.
-- Toolchain preconditions: Node 20 or later
-  and Python 3.13. `poetry install` installs `quire` from
-  the `internal-pypi` source, the wheel exposing
-  `extract_semantic`.
-- npm-configuration precondition: `@agent-ix/semantic-core` resolves only
-  from the registry the developer's npm configuration routes the `@agent-ix`
-  scope to — today GitHub Packages. The repository carries no `.npmrc`
-  (FR-002-CON-3), so the scope routing is the machine's and not the
-  repository's, and a machine whose npm configuration does not route the scope
-  cannot reproduce the bundle at all.
-- Engine floor: the semantic rows run against the quire wheel exposing
-  `extract_semantic`, a declared dev dependency resolved from `internal-pypi`;
-  the semantic rows fail rather than skip when it is absent.
+- Operational context: a clean clone with `npm ci` (`make install`) and
+  `npm ci --prefix tools` (`make modules`), which installs the pinned Quire CLI;
+  the only network access is the package install itself.
+- Toolchain preconditions: Node 20 or later and a Rust toolchain for
+  `cargo test`. There is no Python.
+- npm-configuration precondition: none. `@agent-ix/semantic-core` 0.4.5
+  resolves from public npm (`registry.npmjs.org`), and the repository carries no
+  `.npmrc` (FR-002-CON-3). Until 2026-12-20 the pinned 0.3.2 resolved only from
+  GitHub Packages, so a machine whose npm configuration did not route the
+  `@agent-ix` scope could not reproduce the bundle.
+- Engine floor: the tests run against the Quire CLI pinned in
+  `tools/package.json` and fail rather than skip when it is absent.
 - Line endings: the repository pins LF via `.gitattributes`, so the emitted
   bundle is checkout-independent.
 

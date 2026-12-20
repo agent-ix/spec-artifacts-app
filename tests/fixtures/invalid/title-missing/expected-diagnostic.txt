@@ -1,0 +1,1 @@
+[ApplicationSpec] frontmatter: "title" is a required property

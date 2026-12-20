@@ -3,6 +3,7 @@ id: AS-001
 title: "spec-artifacts-app application spec"
 type: ApplicationSpec
 status: DRAFT
+implementation_language: typespec
 relationships:
   - target: "ix://agent-ix/filament-core-service/FR-035"
     type: "depends_on"
@@ -93,8 +94,8 @@ record instead of as prose.
   quire's `validate_document` validates a *declaration* record
   (`{fields, clauses, operations}`) and never reaches an artifact-type record,
   so no engine validates this Module's `ApplicationSpec`
-  record today (`agent-ix/quire-rs#393`). Until it lands, this Module's own test
-  suite is the record oracle.
+  record today (`agent-ix/quire-rs#393`). The Python record oracle that stood in
+  for it was removed on 2026-12-20 with the Module's Python tooling.
 - Closing the `status` frontmatter vocabulary. Closing it is a sweep-and-report,
   not a side effect of this schema set.
 - Any UI implementation change. This Module declares UI *rendering requirements*
@@ -104,8 +105,8 @@ record instead of as prose.
 
 ### System Description
 
-`spec-artifacts-app` is a config-only Filament Module, published as both a Python
-package and an npm package, whose payload is a manifest, a set of JSON Schemas,
+`spec-artifacts-app` is a config-only Filament Module, published as a data-only npm
+package that ships no runtime code, whose payload is a manifest, a set of JSON Schemas,
 a set of authoring skeletons, and a Markdown mapping declaration. It contributes
 the `application-spec` archetype and the `ApplicationSpec` artifact type, and it declares one semantic data model per
 artifact type as TypeSpec under `typespec/`, projected to JSON Schema 2020-12

@@ -50,10 +50,14 @@ record from the same document.
 
 - `spec_artifacts_app/mappings.yaml` and
   `spec_artifacts_app/mappings.schema.json`, both shipped with the module in the
-  sdist, the wheel, and the npm payload.
-- A reference mapping implementation in the module's test support (Python), used
-  by the suite to build records from Markdown. It is a test oracle, not module
-  code; the module ships data only.
+  npm payload.
+- Retired (2026-12-20): the reference mapping implementation in the module's
+  test support (Python), which built records from Markdown as a test oracle. It
+  was removed with the module's Python tooling; nothing in this repository builds
+  a record from Markdown, and a consumer builds it from `mappings.yaml`. Quire
+  extracts the `## Properties` fields and the `## Invariants` clauses itself
+  (`quire extract --semantic`), and the criteria below that it can observe are
+  checked against it.
 
 ## Behavior
 
@@ -181,13 +185,13 @@ Round-trip policy:
 
 | ID | Criteria | Verification |
 |----|----------|--------------|
-| FR-004-AC-1 | `mappings.yaml` validates against `mappings.schema.json`, declares every property of both exported models exactly once — `fields` as one `typed-table` entry carrying a `sysml-fence` `alternate_form`, never as two entries — names no undeclared property, uses only the six mapping kinds the manifest lists, and each `typed-table` column list equals the locator's `assert.columns`. | Test (TC-021) |
-| FR-004-AC-2 | Every level-2 section of every shipped skeleton is named by a mapping entry that either fills a typed property or carries `prose_only: true` with a reason; a section named by neither fails the suite naming the heading. | Test (TC-022) |
-| FR-004-AC-3 | For each shipped skeleton the reference mapping produces a record that validates against its model's schema, and the `## Properties`, `## Boundaries`, `## Capabilities`, `## Actors`, `## Interfaces`, `## Data Dependencies`, `## UI Rendering Requirements`, and `## Requirements` rows map to the typed row objects FR-002 declares — `## Properties` to semantic-core `FieldDecl` entries and `## Boundaries` to `Boundary` rows, `Test (TC-001)` splitting into `method: Test`, `annotation: TC-001`, `testRefs: [TC-001]`. | Test (TC-023) |
-| FR-004-AC-4 | An `<org>/<repo>#<Type>` cell maps to an `ImportedTypeRef` carrying exactly `module` and `type`, no field of the imported type appears in the record, and a cell naming a module or a type absent from `semantic.imports` fails naming the line, the module, and the type. | Test (TC-024) |
-| FR-004-AC-5 | The `## Invariants` clause of the `ApplicationSpec` skeleton maps to a `ClauseRef` with `language: ocl` and `clauseId` equal to the `###` heading; it carries a `sourceSpan` whose `startLine`/`endLine` are the fence lines and whose `sourceIdentity` is the caller's, or `ix://local/scope/spec` with a `semantic.source-identity-defaulted` advisory when the caller supplies none; the `invariantsText` entry equals the fence body byte-for-byte; a `### not-an-identifier` heading, a `tla`-tagged fence, a second fence under one heading, a repeated `clauseId`, and a fence owned by no `###` heading each fail naming the line; a prose `## Invariants` with no fence leaves `invariants` absent and does not fail. | Test (TC-019) |
-| FR-004-AC-6 | A row id with the wrong prefix, a row id repeated in one table, a duplicated level-2 heading, a `requirements` row whose `target` is not `ix://`, and a section carrying both a typed table and a `sysml` fence each fail the mapping naming the line and yield no record, and all failures present in one document are reported together. | Test (TC-025) |
-| FR-004-AC-7 | `section` and `ocl-clause` properties carry `lossless: true` and `typed-table`, `sysml-fence`, and `frontmatter` properties carry `lossless: false` in `mappings.yaml`; every model records `authority: markdown` and `round_trip: derived`; and every model records the frontmatter keys its mapping drops. | Test (TC-021) |
+| FR-004-AC-1 | Not exercised since 2026-12-20 (the Python check was removed; no Quire command reads `mappings.yaml`): `mappings.yaml` validates against `mappings.schema.json`, declares every property of both exported models exactly once — `fields` as one `typed-table` entry carrying a `sysml-fence` `alternate_form`, never as two entries — names no undeclared property, uses only the six mapping kinds the manifest lists, and each `typed-table` column list equals the locator's `assert.columns`. | Test (TC-021) |
+| FR-004-AC-2 | Not exercised since 2026-12-20 (the Python check was removed; no Quire command reads `mappings.yaml`): Every level-2 section of every shipped skeleton is named by a mapping entry that either fills a typed property or carries `prose_only: true` with a reason; a section named by neither fails the suite naming the heading. | Test (TC-022) |
+| FR-004-AC-3 | Retired (2026-12-20): the reference mapping was removed with the module's Python tooling, so no test builds a record from a skeleton; Quire lowers only the `## Properties` fields and the clauses (FR-004-AC-5). The criterion was: For each shipped skeleton the reference mapping produces a record that validates against its model's schema, and the `## Properties`, `## Boundaries`, `## Capabilities`, `## Actors`, `## Interfaces`, `## Data Dependencies`, `## UI Rendering Requirements`, and `## Requirements` rows map to the typed row objects FR-002 declares — `## Properties` to semantic-core `FieldDecl` entries and `## Boundaries` to `Boundary` rows, `Test (TC-001)` splitting into `method: Test`, `annotation: TC-001`, `testRefs: [TC-001]`. | Inspection |
+| FR-004-AC-4 | Retired (2026-12-20): the reference mapping that built `ImportedTypeRef` cells was removed with the module's Python tooling, and no Quire command reads them. The criterion was: An `<org>/<repo>#<Type>` cell maps to an `ImportedTypeRef` carrying exactly `module` and `type`, no field of the imported type appears in the record, and a cell naming a module or a type absent from `semantic.imports` fails naming the line, the module, and the type. | Inspection |
+| FR-004-AC-5 | `quire extract --semantic` of the `ApplicationSpec` skeleton yields `ClauseRef`s with `language: ocl` and `clauseId` equal to each `###` heading, carries each fence body byte-for-byte in `clauseText` beside the record and never inside a clause; a `### not-an-identifier` heading, a `tla`-tagged fence, a second fence under one heading, a repeated `clauseId`, and a fence owned by no `###` heading each fail the extraction with their own diagnostic; a prose `## Invariants` with no fence yields no clause and does not fail. | Test (TC-019) |
+| FR-004-AC-6 | A row id with the wrong prefix in any typed table, a table header that differs from its locator's columns, and a duplicated level-2 heading each fail `quire validate --okf --strict` naming the line; a section carrying both a typed table and a `sysml` fence fails `quire extract --semantic`. The repeated-row-id and non-`ix://` `requirements` target checks, and reporting every mapping failure in one pass, were retired on 2026-12-20 with the reference mapping. | Test (TC-025) |
+| FR-004-AC-7 | Not exercised since 2026-12-20 (the Python check was removed; no Quire command reads `mappings.yaml`): `section` and `ocl-clause` properties carry `lossless: true` and `typed-table`, `sysml-fence`, and `frontmatter` properties carry `lossless: false` in `mappings.yaml`; every model records `authority: markdown` and `round_trip: derived`; and every model records the frontmatter keys its mapping drops. | Test (TC-021) |
 
 ## Dependencies
 

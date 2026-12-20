@@ -1,0 +1,1 @@
+'capabilities_table': id cell 'AS-900-XYZ-1' does not match pattern

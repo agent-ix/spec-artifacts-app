@@ -1,0 +1,1 @@
+'boundaries_table': id cell 'AS-001-QQQ-1' does not match pattern /^AS\-001-BND-\d+$/

@@ -10,6 +10,18 @@ type: TestMatrix
 Maps every acceptance criterion, constraint, and NFR metric of this
 specification to the test that backs it.
 
+**Since 2026-12-20 the tests are Rust** (`cargo test`) and every row that names
+Quire runs the Quire CLI pinned in `tools/package.json` (installed by `make
+modules`): `corpus` runs `quire validate --okf --strict` over
+`tests/fixtures/valid/` and each `tests/fixtures/invalid/<case>/`, `skeletons`
+validates the shipped skeletons and `spec/spec.md`, `records` checks `quire
+extract --semantic`, and `manifest` checks edited copies of the manifest. Rows
+that ran the Python reference mapping, the Python import-graph analysis, the
+Python `jsonschema` validation of hand-built records, the wheel and sdist
+payload, and the emitter and lockfile checks of the removed pytest suite keep
+their last recorded status; where Quire can observe the rule, a Rust test now
+carries it. The `@pytest.mark.trace` binding described below no longer exists.
+
 **What the numbers count.** The `Coverage Status` column counts *criteria* — an
 `FR-XXX-AC-N` row, an `FR-XXX-CON-N` row, an `IT-XXX-AC-N` row, an
 `StR-XXX-VC-N` row, or one `Metric | Target | Threshold | Method` row of the NFR.

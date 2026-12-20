@@ -1,0 +1,1 @@
+'capabilities_table': table columns ["ID", "Name", "Description", "Roles"] do not match asserted columns

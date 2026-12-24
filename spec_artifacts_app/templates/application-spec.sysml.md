@@ -8,7 +8,7 @@ relationships:
     type: "references"
     cardinality: "1:N"
 ---
-<!-- ApplicationSpec authoring skeleton, ALTERNATE Properties form. Declares
+<!-- ApplicationSpec authoring template, ALTERNATE Properties form. Declares
      exactly the same fields as application-spec.md, in the same order,
      authored as one `sysml` fence instead of the typed table (FR-005-AC-2).
      One artifact carries one form; the alternate is a separate file, never a

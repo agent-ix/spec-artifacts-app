@@ -7,7 +7,7 @@ relationships:
     type: "references"
     cardinality: "1:N"
 ---
-<!-- ApplicationSpec authoring skeleton (spec-artifacts-app). Fill every section
+<!-- ApplicationSpec authoring template (spec-artifacts-app). Fill every section
      with substantive content. Contract (manifest body_extraction asserts):
      - Frontmatter MUST carry id (^[A-Z]{2,4}-[0-9]+$), title, type: ApplicationSpec.
      - REQUIRED: the H1 title, and "## Purpose" (H2).

@@ -41,7 +41,7 @@ is not a field of any model.
 - The frontmatter schemas already shipped at
   `spec_artifacts_app/schemas/applicationspec-frontmatter.schema.json`, which
   fixes the identity keys and the `^[A-Z]{2,4}-[0-9]+$` id form.
-- The `body_extraction` locators [FR-005](./FR-005-executable-skeletons.md) adds
+- The `body_extraction` locators [FR-005](./FR-005-executable-templates.md) adds
   to the artifact type, which fix the section and table set the model types.
 
 ## Outputs
@@ -65,7 +65,7 @@ is not a field of any model.
   are outside both targets.
 - The shipped payload — the npm tarball, the module's only distribution —
   SHALL carry `manifest.yaml`, `mappings.yaml`, `mappings.schema.json`,
-  `schemas/` and `skeletons/`. The npm package root **is** the module root, so
+  `schemas/` and `templates/`. The npm package root **is** the module root, so
   `scripts/stage-npm.mjs` copies the payload up from `spec_artifacts_app/` at
   `prepack` and removes the copies at `postpack`; the TypeSpec toolchain
   (`typespec/`, `node_modules/`, the lockfile) is a build input and SHALL NOT
@@ -226,12 +226,12 @@ Free text and scope:
 | FR-002-AC-4 | Every property of every emitted object schema is constrained by `pattern`, `minLength`, `minimum`, `enum`, `const`, or `format` (after following `$ref`), or is an object or array of such, or is `boolean`/`null`; and the set of properties whose description begins `free text:` is exactly the nine the Behavior section names — a tenth fails the check. | Test (TC-002) |
 | FR-002-AC-5 | `make schemas-check` exits 0 on the committed tree, and exits non-zero naming the file after any one emitted schema is edited by a single byte; `make schemas` run twice on one tree produces byte-identical output. | Test (TC-008, TC-030) |
 | FR-002-AC-6 | No emitted schema property is named `deployed`, `running`, `health`, `uptime`, `instanceCount`, or `lastDeployedAt`, and the `ApplicationSpec.json` description carries the sentence `runtime state (deployment, health, uptime) is not modelled`. | Analysis (TC-005) |
-| FR-002-AC-8 | Every emitted object schema declares its properties inline (no `allOf`/`oneOf`/`anyOf`/`$ref` at the object's top level except a nullable scalar's `anyOf`) and is sealed with `unevaluatedProperties: { not: {} }`; the sealing is checked by inspection of the emitted files since 2026-12-20, when the Python `jsonschema` validation of skeleton records (built by the removed reference mapping) was removed with the module's Python tooling. | Test (TC-009) |
+| FR-002-AC-8 | Every emitted object schema declares its properties inline (no `allOf`/`oneOf`/`anyOf`/`$ref` at the object's top level except a nullable scalar's `anyOf`) and is sealed with `unevaluatedProperties: { not: {} }`; the sealing is checked by inspection of the emitted files since 2026-12-20, when the Python `jsonschema` validation of template records (built by the removed reference mapping) was removed with the module's Python tooling. | Test (TC-009) |
 | FR-002-AC-10 | No emitted object schema declares a property whose name and meaning duplicate a property of an imported type, and no `$ref` in the bundle names a base other than this module's, semantic-core, or an imported package's — the data form of an imported-type reference is `ImportedTypeRef`, and the one `$ref` into an imported package sits in `RequirementRef.$defs`, off every validated path so that `RequirementRef.source` still requires `module` and `type`, and names only types `semantic.import_types` lists. | Test (TC-010) |
-| FR-002-AC-12 | The staged npm payload carries `manifest.yaml`, `mappings.yaml`, `mappings.schema.json`, every file under `schemas/` and every file under `skeletons/`, no TypeSpec toolchain file, and `stage-npm.mjs --clean` leaves no staged copy at the repository root (`npm pack --dry-run`). The wheel and sdist halves were retired on 2026-12-20 with the module's Python tooling. | Inspection |
+| FR-002-AC-12 | The staged npm payload carries `manifest.yaml`, `mappings.yaml`, `mappings.schema.json`, every file under `schemas/` and every file under `templates/`, no TypeSpec toolchain file, and `stage-npm.mjs --clean` leaves no staged copy at the repository root (`npm pack --dry-run`). The wheel and sdist halves were retired on 2026-12-20 with the module's Python tooling. | Inspection |
 | FR-002-AC-11 | The repository carries no `.npmrc`, `package-lock.json` is committed, and no dependency uses a `file:` or `link:` specifier. | Analysis (TC-004) |
 
 ## Dependencies
 
-- **Upstream**: [US-001](../usecase/US-001-consume-application-artifacts-as-records.md), [FR-005](./FR-005-executable-skeletons.md) (the locators and skeletons the models type), filament-core-data FR-031..FR-033 (`@agent-ix/semantic-core`, agent-ix/filament-core-data#35), filament-core-data ADR-0005 (TypeSpec as the structural source)
+- **Upstream**: [US-001](../usecase/US-001-consume-application-artifacts-as-records.md), [FR-005](./FR-005-executable-templates.md) (the locators and templates the models type), filament-core-data FR-031..FR-033 (`@agent-ix/semantic-core`, agent-ix/filament-core-data#35), filament-core-data ADR-0005 (TypeSpec as the structural source)
 - **Downstream**: [FR-003](./FR-003-semantic-manifest-contract.md) (references the emitted files), [FR-004](./FR-004-markdown-mappings-and-imports.md) (maps Markdown onto these models), [NFR-001](../non-functional/NFR-001-reproducible-offline-projection.md)

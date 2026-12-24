@@ -1,10 +1,10 @@
-//! The shipped skeletons, and this repository's own application spec, are
+//! The shipped templates, and this repository's own application spec, are
 //! valid documents of this module.
 //!
 //! - `ApplicationSpec` ships `application-spec.md` and the
 //!   `application-spec.sysml.md` alternate Properties form; the valid corpus
 //!   holds the table form byte for byte, so the strict corpus run validates it.
-//! - Each skeleton validates alone with no error, and the alternate validates
+//! - Each template validates alone with no error, and the alternate validates
 //!   under `--strict` in place of the table form.
 //! - `spec/spec.md` is an instance of the contract this module publishes.
 
@@ -19,8 +19,8 @@ use support::{
     validate,
 };
 
-fn skeleton_dir() -> std::path::PathBuf {
-    root().join("spec_artifacts_app/skeletons")
+fn template_dir() -> std::path::PathBuf {
+    root().join("spec_artifacts_app/templates")
 }
 
 /// Errors `quire validate` reports for one document, beside its exit status.
@@ -47,9 +47,9 @@ fn validate_alone(path: &Path) -> (bool, Vec<String>) {
 
 /// Implements: FR-005-AC-1.
 #[test]
-fn the_artifact_type_ships_its_skeleton_and_alternate_and_the_corpus_holds_it() {
-    let mut names: Vec<String> = fs::read_dir(skeleton_dir())
-        .expect("skeletons/")
+fn the_artifact_type_ships_its_template_and_alternate_and_the_corpus_holds_it() {
+    let mut names: Vec<String> = fs::read_dir(template_dir())
+        .expect("templates/")
         .map(|entry| {
             entry
                 .expect("entry")
@@ -60,20 +60,20 @@ fn the_artifact_type_ships_its_skeleton_and_alternate_and_the_corpus_holds_it() 
         .collect();
     names.sort();
     assert_eq!(names, ["application-spec.md", "application-spec.sysml.md"]);
-    let shipped = fs::read(skeleton_dir().join("application-spec.md")).expect("skeleton");
+    let shipped = fs::read(template_dir().join("application-spec.md")).expect("template");
     let corpus =
         fs::read(fixtures().join("valid/spec/application-spec.md")).expect("corpus document");
     assert!(
         shipped == corpus,
-        "valid/spec/application-spec.md differs from the skeleton"
+        "valid/spec/application-spec.md differs from the template"
     );
 }
 
 /// Implements: FR-005-AC-1, StR-001-VC-2.
 #[test]
-fn every_skeleton_validates_alone_with_no_error() {
+fn every_template_validates_alone_with_no_error() {
     for name in ["application-spec.md", "application-spec.sysml.md"] {
-        let (success, errors) = validate_alone(&skeleton_dir().join(name));
+        let (success, errors) = validate_alone(&template_dir().join(name));
         assert!(success && errors.is_empty(), "{name}: {errors:?}");
     }
 }
@@ -84,10 +84,10 @@ fn the_sysml_alternate_validates_in_place_of_the_table_form() {
     let corpus = scratch("sysml");
     copy_tree(&fixtures().join("valid"), &corpus);
     fs::copy(
-        skeleton_dir().join("application-spec.sysml.md"),
+        template_dir().join("application-spec.sysml.md"),
         corpus.join("spec/application-spec.md"),
     )
-    .expect("swap in the sysml skeleton");
+    .expect("swap in the sysml template");
     let findings = corpus_findings(&validate(&corpus).lines, &corpus);
     let _ = fs::remove_dir_all(&corpus);
     assert!(findings.is_empty(), "{}", findings.join("\n"));

@@ -47,7 +47,7 @@ const PAYLOAD = [
   "mappings.yaml",
   "mappings.schema.json",
   "schemas",
-  "skeletons",
+  "templates",
 ];
 for (const item of PAYLOAD) {
   const to = join(root, item);

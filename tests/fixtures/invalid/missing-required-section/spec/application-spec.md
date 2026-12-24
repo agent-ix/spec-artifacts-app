@@ -4,7 +4,7 @@ title: "Negative fixture"
 type: ApplicationSpec
 ---
 <!-- Refused: the ApplicationSpec archetype requires '## Purpose'. -->
-<!-- Violates exactly one rule: the required `## Purpose` section is absent. Everything else is the skeleton. -->
+<!-- Violates exactly one rule: the required `## Purpose` section is absent. Everything else is the template. -->
 # [AS-900] Orders Platform
 
 ## Scope

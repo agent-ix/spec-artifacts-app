@@ -15,8 +15,8 @@ use support::{copy_tree, extract_semantic, fixtures, members, module_args, quire
 const DOCUMENT: &str = "spec/application-spec.md";
 const UNCHECKED: &str = "semantic.clause-language-unchecked";
 
-fn skeleton(name: &str) -> String {
-    fs::read_to_string(root().join("spec_artifacts_app/skeletons").join(name)).expect("skeleton")
+fn template(name: &str) -> String {
+    fs::read_to_string(root().join("spec_artifacts_app/templates").join(name)).expect("template")
 }
 
 /// A scratch corpus holding `text` as the application spec.
@@ -71,7 +71,7 @@ fn field_names(semantic: &Value) -> Vec<String> {
 
 /// Implements: FR-005-AC-1, FR-004-AC-5.
 #[test]
-fn the_skeleton_extracts_its_fields_and_clauses() {
+fn the_template_extracts_its_fields_and_clauses() {
     let semantic = extract_semantic(&fixtures().join("valid"), DOCUMENT);
     assert_eq!(codes(&semantic), Vec::<String>::new(), "{semantic}");
     assert_eq!(semantic["package"], json!("agent-ix/spec-artifacts-app"));
@@ -105,7 +105,7 @@ fn the_skeleton_extracts_its_fields_and_clauses() {
         ]
     );
     // The clause text is carried verbatim beside the record, never inside it.
-    let text = skeleton("application-spec.md");
+    let text = template("application-spec.md");
     for (id, body) in semantic["clauseText"].as_object().expect("clauseText") {
         let body = body.as_str().expect("clause text");
         assert!(
@@ -134,7 +134,7 @@ fn the_skeleton_extracts_its_fields_and_clauses() {
 #[test]
 fn the_sysml_alternate_declares_the_same_fields_in_the_same_order() {
     let table = extract_semantic(&fixtures().join("valid"), DOCUMENT);
-    let corpus = corpus_with("sysml", &skeleton("application-spec.sysml.md"));
+    let corpus = corpus_with("sysml", &template("application-spec.sysml.md"));
     let fence = extract_semantic(&corpus, DOCUMENT);
     let _ = fs::remove_dir_all(&corpus);
     assert_eq!(codes(&fence), Vec::<String>::new(), "{fence}");
@@ -145,7 +145,7 @@ fn the_sysml_alternate_declares_the_same_fields_in_the_same_order() {
 /// Implements: FR-004-AC-5, FR-004-AC-6, FR-005-AC-4.
 #[test]
 fn a_malformed_clause_or_a_second_properties_form_fails_the_extraction() {
-    let text = skeleton("application-spec.md");
+    let text = template("application-spec.md");
     let cases = [
         (
             "clause-owns-two-fences",
@@ -216,7 +216,7 @@ fn a_malformed_clause_or_a_second_properties_form_fails_the_extraction() {
 /// Implements: FR-004-AC-5.
 #[test]
 fn a_prose_invariants_section_carries_no_clause_and_does_not_fail() {
-    let text = skeleton("application-spec.md");
+    let text = template("application-spec.md");
     let start = text.find("\n## Invariants\n").expect("## Invariants");
     let prose = format!(
         "{}\n## Invariants\n\nThe clauses this would enforce, still in prose.\n",

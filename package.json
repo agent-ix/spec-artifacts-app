@@ -15,7 +15,7 @@
   "files": [
     "manifest.yaml",
     "schemas/",
-    "skeletons/",
+    "templates/",
     "mappings.yaml",
     "mappings.schema.json",
     "README.md",

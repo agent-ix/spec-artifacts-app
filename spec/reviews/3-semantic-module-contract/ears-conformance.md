@@ -3,7 +3,7 @@ id: SR-005
 title: "EARS conformance review of the semantic module contract spec set"
 type: SpecReview
 analysis: ears-conformance
-scope: "spec/stakeholder/StR-001-module-activation.md, spec/functional/FR-001-module-manifest-activates.md, spec/functional/FR-002-semantic-data-schemas.md, spec/functional/FR-003-semantic-manifest-contract.md, spec/functional/FR-004-markdown-mappings-and-imports.md, spec/functional/FR-005-executable-skeletons.md, spec/non-functional/NFR-001-reproducible-additive-projection.md"
+scope: "spec/stakeholder/StR-001-module-activation.md, spec/functional/FR-001-module-manifest-activates.md, spec/functional/FR-002-semantic-data-schemas.md, spec/functional/FR-003-semantic-manifest-contract.md, spec/functional/FR-004-markdown-mappings-and-imports.md, spec/functional/FR-005-executable-templates.md, spec/non-functional/NFR-001-reproducible-additive-projection.md"
 review_set: subset
 ---
 # SR-001: EARS conformance review of the semantic module contract spec set

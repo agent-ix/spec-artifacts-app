@@ -123,7 +123,7 @@ Evidence, not obligation:
 
 - Adding the `semantic` block and the `data_schema` references breaks no consumer
   that ignores them: the legacy form of the manifest and the current manifest
-  both load under quire and validate every skeleton (TC-034).
+  both load under quire and validate every template (TC-034).
 - The Quire CLI names what a module load refused (`module load failed:
   semantic.unknown-key`, `semantic.invalid-package`, `semantic.unknown-target`);
   FR-003-AC-6 claims the refusal and the suite also checks the name.
@@ -135,7 +135,7 @@ Evidence, not obligation:
 
 | ID | Constraint | Type | Validation |
 |----|------------|------|------------|
-| FR-003-CON-1 | The manifest SHALL add no new required key at the manifest root or on any artifact-type entry, so that a consumer that ignores the `semantic` block loads the module as before; the legacy form of the manifest loads under quire and validates every skeleton. | Compatibility | Test (TC-034) |
+| FR-003-CON-1 | The manifest SHALL add no new required key at the manifest root or on any artifact-type entry, so that a consumer that ignores the `semantic` block loads the module as before; the legacy form of the manifest loads under quire and validates every template. | Compatibility | Test (TC-034) |
 | FR-003-CON-2 | The manifest SHALL carry no inline `data_schema` object on any artifact type; the reference form is the only form. | Integrity | Test (TC-012) |
 | FR-003-CON-3 | `semantic.imports` SHALL NOT name this module's own `package`. | Integrity | Test (TC-014) |
 | FR-003-CON-4 | The manifest SHALL declare no artifact type, export, or doc kind named `master-requirements` or `MasterRequirements`; the type is owned by `spec-artifacts-iso`. | Integrity | Test (TC-045) |
@@ -146,12 +146,12 @@ Evidence, not obligation:
 |----|----------|--------------|
 | FR-003-AC-1 | The `semantic` block's key set equals exactly `{contract_version, package, exports, imports, import_types, targets, mappings, compatibility_posture, legacy_forms}` with the values of Outputs, and the manifest carrying it loads under quire with every declared artifact type registered. | Test (TC-011, TC-034) |
 | FR-003-AC-2 | For each exported artifact type, `data_schema.schema` names an existing file under `spec_artifacts_app/schemas/` per the FR-002 map, and `exports` equals the set of artifact types carrying a reference. | Test (TC-012) |
-| FR-003-AC-3 | With the block and the references present, `quire validate` loads the module beside `spec-artifacts-iso` and passes every shipped skeleton, and the strict validation of the fixture corpus validates each artifact type's document — the block breaks no consumer. | Test (TC-013) |
+| FR-003-AC-3 | With the block and the references present, `quire validate` loads the module beside `spec-artifacts-iso` and passes every shipped template, and the strict validation of the fixture corpus validates each artifact type's document — the block breaks no consumer. | Test (TC-013) |
 | FR-003-AC-4 | `semantic.imports` names `agent-ix/spec-artifacts-iso` and carries no type list; `semantic.import_types` names the types referenced from it, each exported by the provider, and the module's data schemas carry a `$ref` into the package so the engine reports no `semantic.unused-import`; and removing that `` makes the engine report `semantic.unused-import` naming the package. The `ImportedTypeRef`, over-declared-import and self-import checks were retired on 2026-12-20 with the Python import analysis. | Test (TC-014) |
 | FR-003-AC-5 | Retired (2026-12-20): the Python import-graph analysis that found cycles over synthesized dynamic-module fixtures was removed with the module's Python tooling; no Quire command builds an import graph across modules. | Inspection |
 | FR-003-AC-6 | A copy of the module whose `semantic` block carries an unknown key, a `package` that is not `<org>/<repo>`, or an unregistered `targets` value is refused at load: `quire validate` exits non-zero with `module load failed` naming the refusal, while the unmutated copy loads. | Test (TC-016) |
 | FR-003-AC-9 | The manifest declares no artifact type, export, or doc kind spelled `master-requirements` or `MasterRequirements`; `composition.expected_artifacts` names `master-requirements`, and `semantic.import_types` lists it under `agent-ix/spec-artifacts-iso`, which `semantic.imports` pins. | Test (TC-045) |
-| FR-003-AC-7 | The legacy form of the manifest (no `semantic` block, no `version`, no `data_schema`) loads under quire and validates every skeleton, as the current manifest does. | Test (TC-034, TC-043) |
+| FR-003-AC-7 | The legacy form of the manifest (no `semantic` block, no `version`, no `data_schema`) loads under quire and validates every template, as the current manifest does. | Test (TC-034, TC-043) |
 
 ## Dependencies
 

@@ -1,0 +1,15 @@
+{
+  "providers": {
+    "module": [
+      "node_modules/@agent-ix/semantic-core/generated/json-schema",
+      "tools/node_modules/@agent-ix/spec-artifacts-iso/schemas"
+    ]
+  },
+  "samples": {
+    "artifact_types": {
+      "ApplicationSpec": {
+        "record": "native/samples.json#/ApplicationSpec"
+      }
+    }
+  }
+}

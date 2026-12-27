@@ -1,0 +1,17 @@
+{
+  "ApplicationSpec": {
+    "id": "AS-001",
+    "title": "Example service",
+    "type": "ApplicationSpec",
+    "relationships": [],
+    "provenance": {
+      "path": "examples/ApplicationSpec.md",
+      "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "purpose": {
+      "text": "A synthetic service specification used to qualify native declarations.",
+      "startLine": 1,
+      "endLine": 3
+    }
+  }
+}

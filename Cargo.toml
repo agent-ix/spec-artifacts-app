@@ -23,8 +23,8 @@ name = "records"
 path = "tests/records.rs"
 
 [[test]]
-name = "skeletons"
-path = "tests/skeletons.rs"
+name = "templates"
+path = "tests/templates.rs"
 
 [[test]]
 name = "manifest"

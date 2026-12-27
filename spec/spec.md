@@ -27,7 +27,7 @@ requirements with a master-requirements rollup. This module contributes the
 `application-spec` archetype, the `app-spec` grammar, and the artifact type
 that carries those composites — `ApplicationSpec` — and,
 under the semantic-module contract, the typed data schemas, Markdown mappings,
-and executable skeletons that let a consumer read an application composite as a
+and executable templates that let a consumer read an application composite as a
 record instead of as prose.
 
 ## Scope
@@ -44,7 +44,7 @@ record instead of as prose.
   declared artifact type and every support model and scalar it references,
   shipped under `spec_artifacts_app/schemas/`; the manifest `semantic` block with
   reference-form `data_schema` and a declared `imports` set; the Markdown
-  mappings in `spec_artifacts_app/mappings.yaml`; and the skeletons rewritten as
+  mappings in `spec_artifacts_app/mappings.yaml`; and the templates rewritten as
   executable typed fixtures with negative counterparts.
 - The fixture families the ticket names, minus the one it defers. *Compatibility* fixture:
   the legacy-manifest fixture (this manifest with the `semantic` block and every
@@ -107,7 +107,7 @@ record instead of as prose.
 
 `spec-artifacts-app` is a config-only Filament Module, published as a data-only npm
 package that ships no runtime code, whose payload is a manifest, a set of JSON Schemas,
-a set of authoring skeletons, and a Markdown mapping declaration. It contributes
+a set of authoring templates, and a Markdown mapping declaration. It contributes
 the `application-spec` archetype and the `ApplicationSpec` artifact type, and it declares one semantic data model per
 artifact type as TypeSpec under `typespec/`, projected to JSON Schema 2020-12
 under `spec_artifacts_app/schemas/`. Each artifact type is bound to the exact
@@ -144,7 +144,7 @@ the filament-core-data code generators, and the Filament extraction API.
 
 | ID | Name | Kind | Description |
 |---|---|---|---|
-| AS-001-BND-1 | Application artifact types | owned | `ApplicationSpec` — its schema, mappings, skeleton and locators are specified here. |
+| AS-001-BND-1 | Application artifact types | owned | `ApplicationSpec` — its schema, mappings, template and locators are specified here. |
 | AS-001-BND-2 | ISO artifact types | consumed | `StR`, `US`, `FR`, `NFR`, `IT`, `TC` and `master-requirements` are owned by `spec-artifacts-iso` and referenced, never restated. |
 | AS-001-BND-3 | Validation and extraction engine | external | `quire-rs` enforces what this Module declares; its behaviour is not specified here. |
 | AS-001-BND-4 | Corpus promotion | deferred | Named so its absence is deliberate: no corpus repository is edited by this Module, and promotion is `agent-ix/quoin#291`. |
@@ -156,14 +156,14 @@ the filament-core-data code generators, and the Filament extraction API.
 | AS-001-CAP-1 | Declare the application artifact types | Contribute the `application-spec` archetype, the `app-spec` grammar, and the artifact type with its frontmatter schemas and locators. | AS-001-ACT-1, AS-001-ACT-2 |
 | AS-001-CAP-2 | Publish a typed record contract | Ship one emitted JSON Schema per artifact type, bound to the manifest by path. | AS-001-ACT-3 |
 | AS-001-CAP-3 | Declare the Markdown mapping | Say, per record property, which authored form fills it and whether that form round-trips. | AS-001-ACT-3 |
-| AS-001-CAP-4 | Ship executable authoring fixtures | Skeletons that validate, extract, and map, with negative counterparts that must be refused. | AS-001-ACT-2 |
+| AS-001-CAP-4 | Ship executable authoring fixtures | Templates that validate, extract, and map, with negative counterparts that must be refused. | AS-001-ACT-2 |
 
 ## Actors
 
 | ID | Name | Kind | Description |
 |---|---|---|---|
 | AS-001-ACT-1 | Filament platform | service | Activates the manifest and serves the contributed artifact types. |
-| AS-001-ACT-2 | Spec author | human | Writes application composites from the shipped skeletons. |
+| AS-001-ACT-2 | Spec author | human | Writes application composites from the shipped templates. |
 | AS-001-ACT-3 | Semantic consumer | service | Reads a composite as a typed record — the quire-contract-ir frontends, the filament-core-data generators, the Filament extraction API. |
 | AS-001-ACT-4 | Quire engine | service | Loads the module, validates documents, and extracts semantic records. |
 
@@ -236,7 +236,7 @@ as typed records (`usecase/`) to the functional requirements (`functional/`):
 FR-001 activates the manifest against filament-core; FR-002 emits the semantic
 data schemas; FR-003 declares the semantic block, the
 `data_schema` references, and the imports; FR-004 declares the Markdown mappings
-and the imported-type reference form; FR-005 makes the skeletons executable
+and the imported-type reference form; FR-005 makes the templates executable
 fixtures with negative counterparts. NFR-001 bounds all of it to a reproducible,
 offline projection. IT-001 verifies the activation
 boundary and IT-002 the Quire engine boundary. `tests.md` records every

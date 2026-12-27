@@ -2,7 +2,7 @@
 //!
 //! - The copy without the `semantic` block, the `version` and the
 //!   `data_schema` references (the legacy form a consumer that predates the
-//!   semantic contract sees) still validates every skeleton: the block is
+//!   semantic contract sees) still validates every template: the block is
 //!   additive.
 //! - A `semantic` block the contract forbids is refused at load; the unedited
 //!   copy is the control.
@@ -35,16 +35,16 @@ fn module_copy(name: &str, manifest: &str) -> PathBuf {
     dir
 }
 
-/// `quire validate --strict` of one skeleton with the upstream modules and
+/// `quire validate --strict` of one template with the upstream modules and
 /// `module` in place of this one.
-fn validate(module: &Path, skeleton: &str) -> Output {
+fn validate(module: &Path, template: &str) -> Output {
     let mut args = support::module_args();
     let own = args.len() - 1;
     args[own] = module.display().to_string();
     std::process::Command::new(quire())
         .args(["validate", "--strict"])
         .args(args)
-        .arg(root().join("spec_artifacts_app/skeletons").join(skeleton))
+        .arg(root().join("spec_artifacts_app/templates").join(template))
         .output()
         .unwrap_or_else(|e| panic!("{}: {e}; run `make modules`", quire().display()))
 }
@@ -83,7 +83,7 @@ fn legacy(manifest: &str) -> String {
 
 /// Implements: FR-003-AC-7, FR-003-CON-1, IT-002-AC-1.
 #[test]
-fn the_manifest_without_the_semantic_block_validates_every_skeleton() {
+fn the_manifest_without_the_semantic_block_validates_every_template() {
     let text = legacy(&manifest());
     for gone in [
         "semantic:",
@@ -95,9 +95,9 @@ fn the_manifest_without_the_semantic_block_validates_every_skeleton() {
     }
     assert!(text.contains("artifact_types:") && text.contains("- name: ApplicationSpec"));
     let copy = module_copy("legacy", &text);
-    for skeleton in ["application-spec.md", "application-spec.sysml.md"] {
-        let output = validate(&copy, skeleton);
-        assert!(output.status.success(), "{skeleton}: {}", stderr(&output));
+    for template in ["application-spec.md", "application-spec.sysml.md"] {
+        let output = validate(&copy, template);
+        assert!(output.status.success(), "{template}: {}", stderr(&output));
     }
 }
 

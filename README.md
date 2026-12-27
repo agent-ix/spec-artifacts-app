@@ -19,7 +19,7 @@ See https://github.com/agent-ix/quire-cli#install for details.
 ## Install this module via npm
 
 This module is also published as a config-only npm package: `@agent-ix/spec-artifacts-app`.
-The package root **is** the Filament module (`manifest.yaml` + schemas/skeletons),
+The package root **is** the Filament module (`manifest.yaml` + schemas/templates),
 so it works directly as a `--module` target or via quoin's `package:` source.
 
 ```bash
@@ -46,7 +46,7 @@ re-parsing its prose:
   type references its schema by path.
 - `mappings.yaml` declares, per record property, which Markdown form fills it and
   whether that form round-trips byte-for-byte.
-- `skeletons/` are executable fixtures: a typed `## Properties` table, a `sysml`
+- `templates/` are executable fixtures: a typed `## Properties` table, a `sysml`
   fence as its alternate form, and `ocl` clauses under `## Invariants`.
 
 An application composite **references** what other modules own rather than
@@ -98,7 +98,7 @@ See https://github.com/agent-ix/quire-cli#usage-instructions.
   written by hand. Keep the column lists, locator names and id patterns in
   `mappings.yaml` equal to the manifest's locators when either changes: no
   Quire command reads `mappings.yaml`, so no test checks it.
-- `spec_artifacts_app/skeletons/` holds `application-spec.md` and its
+- `spec_artifacts_app/templates/` holds `application-spec.md` and its
   `application-spec.sysml.md` alternate Properties form.
 
 ## Development
@@ -116,16 +116,16 @@ make pack           # npm pack --dry-run
 ```
 
 `cargo test` runs four suites. `corpus` validates the application spec in
-`tests/fixtures/valid/` (the shipped skeleton, one member
+`tests/fixtures/valid/` (the shipped template, one member
 `example-org/example-kb`) with `quire validate --okf --strict` and expects no
 findings; each case in `invalid/<case>/` replaces that document and must raise
-every diagnostic its `expected-diagnostic.txt` names. `skeletons` checks that
-each skeleton, and this repository's own `spec/spec.md`, validates, and that
+every diagnostic its `expected-diagnostic.txt` names. `templates` checks that
+each template, and this repository's own `spec/spec.md`, validates, and that
 the `sysml` alternate validates in place of the table form. `records` checks
 what `quire extract --semantic` reads (the Properties fields in both forms and
 the `ocl` clauses) and the clause and Properties defects that fail extraction.
 `manifest` checks that the manifest without its `semantic` block still
-validates every skeleton, that a forbidden `semantic` block is refused at load,
+validates every template, that a forbidden `semantic` block is refused at load,
 and that the `spec-artifacts-iso` import is used. The Quire CLI and
 `spec-artifacts-iso` are pinned in `tools/package.json`. The Cargo package is
 test-only: it is never published and is not in the npm package.

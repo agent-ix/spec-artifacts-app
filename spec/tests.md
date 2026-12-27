@@ -13,8 +13,8 @@ specification to the test that backs it.
 **Since 2026-12-20 the tests are Rust** (`cargo test`) and every row that names
 Quire runs the Quire CLI pinned in `tools/package.json` (installed by `make
 modules`): `corpus` runs `quire validate --okf --strict` over
-`tests/fixtures/valid/` and each `tests/fixtures/invalid/<case>/`, `skeletons`
-validates the shipped skeletons and `spec/spec.md`, `records` checks `quire
+`tests/fixtures/valid/` and each `tests/fixtures/invalid/<case>/`, `templates`
+validates the shipped templates and `spec/spec.md`, `records` checks `quire
 extract --semantic`, and `manifest` checks edited copies of the manifest. Rows
 that ran the Python reference mapping, the Python import-graph analysis, the
 Python `jsonschema` validation of hand-built records, the wheel and sdist
@@ -164,7 +164,7 @@ each metric has an addressable id a matrix row and a trace tag can bind to.
 | Purpose | Target | Type | Test Cases |
 |---------|--------|------|------------|
 | Activate the manifest and read back every contribution | filament-core-service HTTP module API | service | — (🚧 needs a running service) |
-| Load the module, validate and extract every skeleton | Quire engine (`Registry.load_from`, `validate_document`, `extract_semantic`) | service | TC-013, TC-034, TC-035 |
+| Load the module, validate and extract every template | Quire engine (`Registry.load_from`, `validate_document`, `extract_semantic`) | service | TC-013, TC-034, TC-035 |
 
 ## Test Case Summary
 
@@ -176,28 +176,28 @@ each metric has an addressable id a matrix row and a trace tag can bind to.
 | TC-004 | The repository carries no `.npmrc`, commits the lockfile, and uses no `file:`/`link:` specifier | Static | P1 | FR-002-AC-11, FR-002-CON-3 | ✅ |
 | TC-005 | No emitted property is a runtime-state field and `ApplicationSpec.json`'s description says runtime state is not modelled | Static | P1 | FR-002-AC-6, FR-002-CON-4 | ✅ |
 | TC-008 | `make schemas-check` exits 0 on the committed tree and non-zero naming the file after a one-byte edit to an emitted schema | Integration | P0 | FR-002-AC-5 | ✅ |
-| TC-009 | Every emitted object schema declares its properties inline, and the Python `jsonschema` validator accepts every skeleton record and rejects every negative fixture that produces a record | Unit | P0 | FR-002-AC-8 | ✅ |
+| TC-009 | Every emitted object schema declares its properties inline, and the Python `jsonschema` validator accepts every template record and rejects every negative fixture that produces a record | Unit | P0 | FR-002-AC-8 | ✅ |
 | TC-010 | No emitted property duplicates a property of an imported type and no `$ref` names a base other than this module's, semantic-core, or a pinned import's (only `RequirementRef.$defs`, naming `import_types`), and `RequirementRef.source` still requires `module` and `type` | Unit | P0 | FR-002-AC-10 | ✅ |
 | TC-011 | The `semantic` block's key set is exactly the nine declared keys with the declared values, and declares no `sweep_report` under `legacy_forms: warning` | Unit | P0 | FR-003-AC-1 | ✅ |
 | TC-012 | Every exported artifact type carries a `{schema}` reference to an existing file, `exports` equals the referencing set, and no inline `data_schema` remains | Unit | P0 | FR-003-AC-2, FR-003-CON-2 | ✅ |
-| TC-013 | `Registry.load_from` lists every declared artifact type with the `semantic` block and the `data_schema` references present, and `validate_document` passes every shipped skeleton | Integration | P0 | FR-003-AC-3 | ✅ |
-| TC-014 | `semantic.imports` names the imported modules and types, every `ImportedTypeRef` in a skeleton, fixture, or mapping names a declared module and type, an undeclared module and an undeclared type each fail naming both values, and a self-import fails | Unit | P0 | FR-003-AC-4, FR-003-CON-3 | ✅ |
+| TC-013 | `Registry.load_from` lists every declared artifact type with the `semantic` block and the `data_schema` references present, and `validate_document` passes every shipped template | Integration | P0 | FR-003-AC-3 | ✅ |
+| TC-014 | `semantic.imports` names the imported modules and types, every `ImportedTypeRef` in a template, fixture, or mapping names a declared module and type, an undeclared module and an undeclared type each fail naming both values, and a self-import fails | Unit | P0 | FR-003-AC-4, FR-003-CON-3 | ✅ |
 | TC-015 | A two-module and a three-module import cycle each fail naming every module on the cycle in traversal order, distinctly from the missing-import diagnostic | Unit | P0 | FR-003-AC-5 | ✅ |
 | TC-016 | A module copy whose `semantic` block carries an unknown key, a non-`<org>/<repo>` `package`, or an unregistered `targets` value registers no archetype under `quire.Registry.load_from`, while the unmutated control registers them | Unit | P0 | FR-003-AC-6 | ✅ |
 | TC-019 | The `## Invariants` clause maps to a `ClauseRef` with `sourceSpan` only when a `sourceIdentity` is supplied, the `invariantsText` entry equals the fence bytes, five malformed clause forms each fail naming the line, a prose `## Invariants` leaves `invariants` absent, and no module code parses the clause | Unit | P0 | FR-004-AC-5, FR-004-CON-2, FR-005-AC-3 | ✅ |
 | TC-020 | No file in the module or its test support writes a Markdown document, and the reference mapping opens every document read-only — enumerated over the tree, not sampled | Static | P2 | FR-004-CON-3 | ✅ |
 | TC-021 | `mappings.yaml` validates against `mappings.schema.json`, names every model property exactly once with one of the six mapping kinds, names no undeclared property, matches locator `assert.columns`, and records `authority`, `round_trip`, per-property `lossless`, and the dropped frontmatter keys | Unit | P0 | FR-004-AC-1, FR-004-AC-7 | ✅ |
-| TC-022 | Every level-2 section of every shipped skeleton is named by a mapping entry that fills a typed property or carries `prose_only: true` with a reason; a section named by neither fails naming the heading | Unit | P0 | FR-004-AC-2 | ✅ |
-| TC-023 | Each skeleton maps to a record that validates against its model; the typed `## Properties` table maps to semantic-core `FieldDecl` entries; and `## Boundaries`, `## Capabilities`, `## Actors`, `## Interfaces`, `## Data Dependencies`, `## UI Rendering Requirements`, and `## Requirements` map to their typed row objects, `Test (TC-001)` splitting into method, annotation, and testRefs | Snapshot | P0 | FR-004-AC-3 | ✅ |
+| TC-022 | Every level-2 section of every shipped template is named by a mapping entry that fills a typed property or carries `prose_only: true` with a reason; a section named by neither fails naming the heading | Unit | P0 | FR-004-AC-2 | ✅ |
+| TC-023 | Each template maps to a record that validates against its model; the typed `## Properties` table maps to semantic-core `FieldDecl` entries; and `## Boundaries`, `## Capabilities`, `## Actors`, `## Interfaces`, `## Data Dependencies`, `## UI Rendering Requirements`, and `## Requirements` map to their typed row objects, `Test (TC-001)` splitting into method, annotation, and testRefs | Snapshot | P0 | FR-004-AC-3 | ✅ |
 | TC-024 | An `<org>/<repo>#<Type>` cell maps to an `ImportedTypeRef` of exactly `module` and `type`, no imported field appears in the record, and an undeclared module or type fails naming the line, the module, and the type | Unit | P0 | FR-004-AC-4 | ✅ |
 | TC-025 | A wrong-prefix row id, a row id repeated in one table, a duplicated H2, a non-`ix://` requirement target, and a section carrying both a table and a `sysml` fence each fail naming the line, all failures in one document are reported together, and no partial record is emitted | Unit | P0 | FR-004-AC-6 | ✅ |
 | TC-026 | Every negative fixture declares `expect` and `because`, violates exactly one rule, is refused by the check it names, and the eight enumerated rules each have a fixture; an accepted fixture fails naming the fixture and the expectation | Unit | P0 | FR-005-AC-4, FR-005-AC-7, FR-005-CON-2 | ✅ |
 | TC-027 | The module ships no `*.md.j2` file and no `template_ref` key anywhere in `manifest.yaml` | Static | P1 | FR-005-AC-6, FR-005-CON-3 | ✅ |
-| TC-028 | Each artifact type ships a skeleton whose headings and table header rows match its asserts in both directions, and every skeleton passes `validate_document` | Unit | P0 | FR-005-AC-1, StR-001-VC-2 | ✅ |
-| TC-029 | The `sysml`-fence skeleton declares the same `FieldDecl` set in the same order as the typed `## Properties` table of its counterpart, and both fill `fields` identically | Unit | P0 | FR-005-AC-2 | ✅ |
+| TC-028 | Each artifact type ships a template whose headings and table header rows match its asserts in both directions, and every template passes `validate_document` | Unit | P0 | FR-005-AC-1, StR-001-VC-2 | ✅ |
+| TC-029 | The `sysml`-fence template declares the same `FieldDecl` set in the same order as the typed `## Properties` table of its counterpart, and both fill `fields` identically | Unit | P0 | FR-005-AC-2 | ✅ |
 | TC-030 | Two consecutive `make schemas` runs on one tree produce byte-identical schemas, and the committed bytes are what a fresh run produces | Snapshot | P1 | NFR-001-AC-1, FR-002-AC-5 | ✅ |
 | TC-033 | `make schemas-check` completes within 30 s | Benchmark | P3 | NFR-001-AC-4 | ✅ |
-| TC-034 | The module loads with every declared artifact type, every skeleton validates and extracts a record, the reference-form `data_schema` is reported verbatim, and the legacy-manifest fixture registers the same artifact types | Integration | P0 | IT-002-AC-1, StR-001-VC-3 | ✅ |
+| TC-034 | The module loads with every declared artifact type, every template validates and extracts a record, the reference-form `data_schema` is reported verbatim, and the legacy-manifest fixture registers the same artifact types | Integration | P0 | IT-002-AC-1, StR-001-VC-3 | ✅ |
 | TC-035 | `validate_document` and the reference mapping refuse every negative fixture by the check its `expect` frontmatter names | Integration | P0 | IT-002-AC-3 | ✅ |
 | TC-037 | Every `✅` matrix row names test cases the summary declares and a trace marker carries; every summary row is carried; no marker names an undeclared case; no test is untagged — the check `quire coverage` skips here (agent-ix/quoin#343) | Static | P0 | FR-002-CON-1 | ✅ |
 | TC-038 | The package exposes `MANIFEST_PATH` as importable resource data, so the activation pipeline can read the manifest without knowing the layout | Unit | P1 | FR-001-AC-5 | ✅ |

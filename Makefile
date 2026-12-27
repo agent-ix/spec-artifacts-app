@@ -76,7 +76,7 @@ native-compiler:
 # Packing also needs the compiler's locked Node and Python tools, and the
 # presence codec's crates.
 .PHONY: native-setup
-native-setup: install native-compiler
+native-setup: install modules native-compiler
 	cd $(FCD_DIR) && pnpm install --frozen-lockfile
 	cd $(FCD_DIR) && poetry env use python3.13 && poetry install
 	cd $(FCD_DIR) && CARGO_NET_OFFLINE=false $(CARGO) fetch --locked --manifest-path crates/module-dataclass/Cargo.toml
@@ -92,7 +92,7 @@ native-work:
 	$(MODULE_PACKAGE) codec --out $(NATIVE_WORK)/codec
 
 .PHONY: native
-native: install native-work
+native: install modules native-work
 	npm pack --pack-destination $(NATIVE_WORK)/npm
 	$(MODULE_PACKAGE) build --repository . --archive $(NATIVE_WORK)/npm/*.tgz \
 		--codec $(NATIVE_WORK)/codec/*.whl --out $(NATIVE_OUT)
